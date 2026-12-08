@@ -1,0 +1,21 @@
+
+name: Build Full Windows Edition
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Atlas version (must match Cargo.toml)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/windows-packages.yml
+    with:
+      version: ${{ inputs.version }}
+      edition: full
